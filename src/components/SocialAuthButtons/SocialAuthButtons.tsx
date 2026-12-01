@@ -25,13 +25,13 @@ const PROVIDERS: {
     id: "facebook",
     label: "Sign in with Facebook",
     icon: "fa-brands fa-facebook-f",
-    className: "bg-[#1877f2] text-white",
+    className: "border-transparent bg-[#1877f2] text-white",
   },
   {
     id: "github",
     label: "Sign in with GitHub",
     icon: "fa-brands fa-github",
-    className: "bg-[#24292f] text-white",
+    className: "border-transparent bg-[#24292f] text-white",
   },
 ];
 
@@ -79,7 +79,7 @@ export function SocialAuthButtons({
         <button
           key={id}
           type="button"
-          className={`flex w-full items-center justify-center gap-2.5 rounded-[5px] border border-transparent px-3.5 py-2.5 font-medium transition hover:enabled:-translate-y-px hover:enabled:brightness-110 disabled:cursor-progress disabled:opacity-70 ${className}`}
+          className={`flex w-full items-center justify-center gap-2.5 rounded-[5px] border px-3.5 py-2.5 font-medium transition hover:enabled:-translate-y-px hover:enabled:brightness-110 disabled:cursor-progress disabled:opacity-70 ${className}`}
           disabled={pending !== null}
           onClick={() => handleClick(id)}
         >

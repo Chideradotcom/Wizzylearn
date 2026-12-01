@@ -61,7 +61,7 @@ export default function Dashboard() {
               className="size-10 cursor-pointer rounded-full object-cover"
               referrerPolicy="no-referrer"
             />
-            <div className="pointer-events-none absolute top-[50px] right-2.5 z-10 bg-gray-500 p-2.5 opacity-0 transition-opacity group-focus-within:pointer-events-auto group-focus-within:opacity-100 group-hover:pointer-events-auto group-hover:opacity-100">
+            <div className="pointer-events-none absolute top-[50px] right-2.5 z-10 bg-[gray] p-2.5 opacity-0 transition-opacity group-focus-within:pointer-events-auto group-focus-within:opacity-100 group-hover:pointer-events-auto group-hover:opacity-100">
               <button
                 type="button"
                 className="hover:underline"

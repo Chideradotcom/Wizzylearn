@@ -34,18 +34,24 @@ export default function Tasks() {
       <Panel className="max-w-[600px] px-10 pb-4">
         {/* Space is reserved even when empty so the layout doesn't jump. */}
         <p
-          key={alert?.message}
           role="status"
           className={cn(
-            "mb-4 w-full rounded border-2 border-transparent p-1.5 text-center font-medium",
-            alert ? styles.flash : "invisible",
+            "mb-4 w-full rounded border-2 p-1.5 text-center font-medium",
+            !alert && "invisible border-transparent",
             alert?.type === "success" &&
               "border-[#0a6c0a] bg-[rgb(0_255_0/0.15)] text-white",
             alert?.type === "danger" &&
               "border-[#6c0a0a] bg-[rgb(255_0_0/0.15)] text-white",
           )}
         >
-          {alert?.message ?? " "}
+          {/* Keyed inner span replays the pop-in per message without
+              replacing the live region itself. */}
+          <span
+            key={alert?.message}
+            className={alert ? `${styles.flash} block` : undefined}
+          >
+            {alert?.message ?? " "}
+          </span>
         </p>
         <h1 className="text-gold mb-6 text-center text-[2em] font-bold">
           Todo List

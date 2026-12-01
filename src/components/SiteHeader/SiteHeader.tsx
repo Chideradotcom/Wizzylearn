@@ -13,7 +13,7 @@ const LINKS = [
 export function SiteHeader() {
   return (
     <header className="bg-navy font-roboto text-off-white fixed inset-x-0 top-0 z-100 flex h-[75px] items-center justify-between p-2.5 max-md:h-auto max-md:px-[4vw]">
-      <h1 className="text-[2em] font-bold max-md:text-[1.6rem]">
+      <h1 className="text-[2em] font-bold max-md:text-[1.6rem] max-md:leading-tight">
         <Link to="/">WizzyLearn</Link>
       </h1>
       <NavMenu listClassName="max-md:pointer-events-none max-md:absolute max-md:top-full max-md:left-0 max-md:z-1000 max-md:w-full max-md:flex-col max-md:gap-2.5 max-md:bg-navy max-md:py-5 max-md:opacity-0 max-md:transition-opacity max-md:data-open:pointer-events-auto max-md:data-open:opacity-100">

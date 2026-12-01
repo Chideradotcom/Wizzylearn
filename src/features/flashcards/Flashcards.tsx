@@ -42,9 +42,7 @@ export default function Flashcards() {
       <Panel className="max-w-[600px]">
         <button
           type="button"
-          // Re-keyed on flip so the flip animation replays.
-          key={`${deck.index}-${deck.flipped}`}
-          className={`${deck.current ? styles.flip : ""} bg-pink mb-2 flex min-h-20 w-full flex-col justify-center rounded-lg p-6 text-left text-[1.2rem] wrap-anywhere disabled:cursor-default`}
+          className={`bg-pink mb-2 flex min-h-20 w-full flex-col justify-center rounded-lg p-6 text-left text-[1.2rem] wrap-anywhere disabled:cursor-default`}
           onClick={deck.flip}
           disabled={!deck.current}
           aria-label={deck.flipped ? "Show question" : "Show answer"}
@@ -52,12 +50,17 @@ export default function Flashcards() {
           {!deck.current ? (
             "No flashcards yet."
           ) : (
-            <>
+            // Re-keyed on flip/change so the flip animation replays; the
+            // button itself stays mounted so keyboard focus isn't lost.
+            <span
+              key={`${deck.index}-${deck.flipped}`}
+              className={`${styles.flip} flex flex-col`}
+            >
               <span className="mb-1 text-xs tracking-widest uppercase opacity-80">
                 {deck.flipped ? "Answer" : "Question"}
               </span>
               {deck.flipped ? deck.current.answer : deck.current.question}
-            </>
+            </span>
           )}
         </button>
         {deck.cards.length > 0 && (
