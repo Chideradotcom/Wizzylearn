@@ -1,17 +1,30 @@
 import { useEffect, useState } from "react";
 
-function read<T>(key: string, fallback: T): T {
+function read<T>(
+  key: string,
+  fallback: T,
+  isValid?: (value: unknown) => boolean,
+): T {
   try {
     const raw = localStorage.getItem(key);
-    return raw === null ? fallback : (JSON.parse(raw) as T);
+    if (raw === null) return fallback;
+    const parsed: unknown = JSON.parse(raw);
+    return !isValid || isValid(parsed) ? (parsed as T) : fallback;
   } catch {
     return fallback;
   }
 }
 
-/** useState that is mirrored to localStorage under `key` (JSON encoded). */
-export function useLocalStorage<T>(key: string, fallback: T) {
-  const [value, setValue] = useState<T>(() => read(key, fallback));
+/**
+ * useState that is mirrored to localStorage under `key` (JSON encoded).
+ * `isValid` guards against unexpected stored data (falls back if it fails).
+ */
+export function useLocalStorage<T>(
+  key: string,
+  fallback: T,
+  isValid?: (value: unknown) => boolean,
+) {
+  const [value, setValue] = useState<T>(() => read(key, fallback, isValid));
 
   useEffect(() => {
     try {

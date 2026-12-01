@@ -6,19 +6,21 @@ export default function Flashcards() {
   const deck = useFlashcards();
   const [question, setQuestion] = useState("");
   const [answer, setAnswer] = useState("");
-  const [editing, setEditing] = useState(false);
+  // Index of the card being edited (null = adding a new card).
+  const [editingIndex, setEditingIndex] = useState<number | null>(null);
+  const editing = editingIndex !== null;
 
   function resetForm() {
     setQuestion("");
     setAnswer("");
-    setEditing(false);
+    setEditingIndex(null);
   }
 
   function handleSubmit(e: FormEvent) {
     e.preventDefault();
     const card = { question: question.trim(), answer: answer.trim() };
     if (!card.question || !card.answer) return;
-    if (editing) deck.updateCurrent(card);
+    if (editingIndex !== null) deck.update(editingIndex, card);
     else deck.add(card);
     resetForm();
   }
@@ -27,7 +29,7 @@ export default function Flashcards() {
     if (!deck.current) return;
     setQuestion(deck.current.question);
     setAnswer(deck.current.answer);
-    setEditing(true);
+    setEditingIndex(deck.index);
   }
 
   return (

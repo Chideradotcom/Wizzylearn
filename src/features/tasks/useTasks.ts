@@ -13,7 +13,7 @@ export interface TaskAlert {
 
 /** Task list state, persisted under the original "list" localStorage key. */
 export function useTasks() {
-  const [tasks, setTasks] = useLocalStorage<Task[]>("list", []);
+  const [tasks, setTasks] = useLocalStorage<Task[]>("list", [], Array.isArray);
   const [editingId, setEditingId] = useState<number | null>(null);
   const [alert, setAlert] = useState<TaskAlert | null>(null);
   const alertTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
@@ -26,10 +26,10 @@ export function useTasks() {
     alertTimer.current = setTimeout(() => setAlert(null), 2000);
   }
 
-  /** Adds a new task, or saves the edit if one is in progress. */
-  function save(text: string) {
+  /** Adds a new task, or saves the edit if one is in progress. Returns false if `text` is blank. */
+  function save(text: string): boolean {
     const item = text.trim();
-    if (!item) return;
+    if (!item) return false;
     if (editingId === null) {
       setTasks((prev) => [...prev, { id: Date.now(), item }]);
       flash("Item added successfully!", "success");
@@ -40,6 +40,7 @@ export function useTasks() {
       setEditingId(null);
       flash("Item edited successfully!", "success");
     }
+    return true;
   }
 
   function remove(id: number) {

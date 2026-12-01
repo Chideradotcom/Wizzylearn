@@ -18,8 +18,7 @@ export default function Tasks() {
 
   function handleSubmit(e: FormEvent) {
     e.preventDefault();
-    save(text);
-    setText("");
+    if (save(text)) setText("");
   }
 
   return (
@@ -77,7 +76,11 @@ export default function Tasks() {
                 <button
                   type="button"
                   className="del-btn"
-                  onClick={() => remove(task.id)}
+                  onClick={() => {
+                    // Deleting the task being edited also leaves edit mode.
+                    if (editingId === task.id) setText("");
+                    remove(task.id);
+                  }}
                 >
                   <i className="fa-solid fa-trash" /> Delete
                 </button>
@@ -87,7 +90,13 @@ export default function Tasks() {
         )}
 
         <footer>
-          <button type="button" onClick={clear}>
+          <button
+            type="button"
+            onClick={() => {
+              clear();
+              setText("");
+            }}
+          >
             Clear
           </button>
           <button type="button" onClick={() => setListHidden((h) => !h)}>

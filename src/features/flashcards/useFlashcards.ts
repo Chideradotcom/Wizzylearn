@@ -8,7 +8,11 @@ export interface Flashcard {
 
 /** Flashcard deck state, persisted under the original "flashcards" key. */
 export function useFlashcards() {
-  const [cards, setCards] = useLocalStorage<Flashcard[]>("flashcards", []);
+  const [cards, setCards] = useLocalStorage<Flashcard[]>(
+    "flashcards",
+    [],
+    Array.isArray,
+  );
   const [rawIndex, setIndex] = useState(0);
   const [flipped, setFlipped] = useState(false);
 
@@ -33,9 +37,9 @@ export function useFlashcards() {
       setCards((prev) => [...prev, card]);
       goTo(cards.length);
     },
-    updateCurrent(card: Flashcard) {
-      setCards((prev) => prev.map((c, i) => (i === index ? card : c)));
-      setFlipped(false);
+    update(at: number, card: Flashcard) {
+      setCards((prev) => prev.map((c, i) => (i === at ? card : c)));
+      goTo(at);
     },
     removeCurrent() {
       setCards((prev) => prev.filter((_, i) => i !== index));
