@@ -12,7 +12,7 @@ export default defineConfig({
     env: {
       builtin: true,
     },
-    ignorePatterns: ["dist", "old_format/**", "fontawesome-free-6.6.0-web/**"],
+    ignorePatterns: ["dist", "fontawesome-free-6.6.0-web/**"],
     overrides: [
       {
         files: ["**/*.{ts,tsx}"],
@@ -144,7 +144,7 @@ export default defineConfig({
     printWidth: 80,
     sortPackageJson: false,
     sortTailwindcss: {},
-    ignorePatterns: ["old_format/**", "fontawesome-free-6.6.0-web/**"],
+    ignorePatterns: ["fontawesome-free-6.6.0-web/**"],
   },
   plugins: lazyPlugins(() => [react(), tailwindcss()]),
 });
