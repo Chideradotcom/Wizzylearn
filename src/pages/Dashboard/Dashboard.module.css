@@ -1,0 +1,16 @@
+/* Pink underline that grows in on hover and stays on the active route. */
+.navLink::after {
+  content: "";
+  position: absolute;
+  bottom: -3px;
+  left: 0;
+  width: 0;
+  height: 3px;
+  background: var(--color-pink);
+  transition: width 0.5s;
+}
+
+.navLink:hover::after,
+.active::after {
+  width: 100%;
+}

@@ -1,0 +1,12 @@
+/* Hero panel: darkening gradient over the "studying" illustration. */
+.headline {
+  background:
+    linear-gradient(to right, rgb(0 0 0 / 0.5), rgb(0 0 0 / 0.3)),
+    url("../../assets/undraw_studying_n5uj.svg") right / contain no-repeat;
+}
+
+@media (width < 50rem) {
+  .headline {
+    background-position: center right;
+  }
+}

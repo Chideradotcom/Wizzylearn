@@ -1,0 +1,8 @@
+/* Links inside the card are coral and underlined (the original's `a` rule).
+   In the components layer, so utilities like text-off-white still win. */
+@layer components {
+  .card :where(a) {
+    color: var(--color-coral);
+    text-decoration: underline;
+  }
+}
