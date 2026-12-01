@@ -1,4 +1,4 @@
-import { screen, waitFor } from "@testing-library/react";
+import { act, fireEvent, screen, waitFor } from "@testing-library/react";
 import { describe, expect, it, vi } from "vite-plus/test";
 import { renderApp, TEST_USER } from "../../test/renderApp";
 import type { Article } from "./newsApi";
@@ -67,26 +67,39 @@ describe("News", () => {
     expect(screen.queryByText("[Removed]")).not.toBeInTheDocument();
   });
 
-  it("searches once the user stops typing (debounced)", async () => {
+  it("searches only once the user stops typing for 400ms (debounced)", async () => {
+    // Fake timers make the debounce deterministic (no real-time gaps).
+    vi.useFakeTimers();
+    const advance = (ms: number) =>
+      act(async () => {
+        await vi.advanceTimersByTimeAsync(ms);
+      });
     const fetchMock = mockNewsApi([article(1)], (q) => [
       article(99, { title: `Result for ${q}` }),
     ]);
-    const { user } = renderNews();
-    await screen.findByRole("link", { name: "Headline 1" });
-
-    await user.type(
-      screen.getByRole("searchbox", { name: "Search news" }),
-      "react",
-    );
+    renderNews();
+    await advance(0);
     expect(
-      await screen.findByRole("link", { name: "Result for react" }),
+      screen.getByRole("link", { name: "Headline 1" }),
     ).toBeInTheDocument();
 
-    const searches = requestedUrls(fetchMock).filter((u) =>
-      u.searchParams.has("q"),
-    );
-    expect(searches.map((u) => u.searchParams.get("q"))).toEqual(["react"]);
-    expect(searches[0].pathname).toBe("/v2/everything");
+    const search = screen.getByRole("searchbox", { name: "Search news" });
+    const searches = () =>
+      requestedUrls(fetchMock).filter((u) => u.searchParams.has("q"));
+
+    // Keystrokes 300ms apart: each one restarts the 400ms wait.
+    for (const value of ["r", "re", "rea", "reac", "react"]) {
+      fireEvent.change(search, { target: { value } });
+      await advance(300);
+    }
+    expect(searches()).toHaveLength(0);
+
+    await advance(100);
+    expect(searches().map((u) => u.searchParams.get("q"))).toEqual(["react"]);
+    expect(searches()[0].pathname).toBe("/v2/everything");
+    expect(
+      screen.getByRole("link", { name: "Result for react" }),
+    ).toBeInTheDocument();
   });
 
   it("goes back to headlines when the search is cleared", async () => {
@@ -125,13 +138,17 @@ describe("News", () => {
   });
 
   it("shows a setup message and makes no request when no API key is set", async () => {
+    vi.useFakeTimers();
     const fetchMock = mockNewsApi([article(1)]);
     renderApp("/dashboard/news", { user: TEST_USER });
 
     expect(screen.getByRole("status")).toHaveTextContent(
       /News isn't set up yet/,
     );
-    await new Promise((r) => setTimeout(r, 50));
+    // Let any debounce or async work run before checking.
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(1_000);
+    });
     expect(fetchMock).not.toHaveBeenCalled();
   });
 

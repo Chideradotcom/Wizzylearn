@@ -150,6 +150,9 @@ export default defineConfig({
     environment: "jsdom",
     setupFiles: ["./src/test/setup.ts"],
     include: ["src/**/*.test.{ts,tsx}"],
+    // Fresh mocks/spies for every test, so tests can't depend on file order.
+    mockReset: true,
+    restoreMocks: true,
   },
   plugins: lazyPlugins(() => [react(), tailwindcss()]),
 });

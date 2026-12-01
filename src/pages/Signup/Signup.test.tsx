@@ -1,6 +1,6 @@
 import { screen } from "@testing-library/react";
 import { describe, expect, it } from "vite-plus/test";
-import { readStorage, renderApp } from "../../test/renderApp";
+import { readStorage, renderApp, TEST_USER } from "../../test/renderApp";
 
 describe("Signup", () => {
   it("keeps the Sign Up button disabled until the terms are accepted", async () => {
@@ -69,6 +69,13 @@ describe("Signup", () => {
     await user.click(screen.getByRole("link", { name: "Login" }));
     expect(
       screen.getByRole("heading", { name: "Welcome back!" }),
+    ).toBeInTheDocument();
+  });
+
+  it("sends a signed-in user to the dashboard", async () => {
+    renderApp("/signup", { user: TEST_USER });
+    expect(
+      await screen.findByRole("heading", { name: "Welcome back, Ada" }),
     ).toBeInTheDocument();
   });
 });
