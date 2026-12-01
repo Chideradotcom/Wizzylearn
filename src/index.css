@@ -1,12 +1,32 @@
-/*
- * Tailwind without Preflight: the ported per-feature stylesheets were written
- * against browser default styles, so we keep those and only pull in Tailwind's
- * theme + utilities (available for new work).
- */
-@layer theme, base, components, utilities;
-@import "tailwindcss/theme.css" layer(theme);
-@import "tailwindcss/utilities.css" layer(utilities);
+@import "tailwindcss";
 
-body {
-  margin: 0;
+/*
+ * Design tokens. Each becomes a Tailwind utility, e.g. bg-navy, text-coral,
+ * font-poppins. CSS modules reach them with var(--color-…) or, after
+ * `@reference "…/index.css"`, with @apply.
+ */
+@theme {
+  /* Mobile layout below 800px, as on the original site (max-md:). */
+  --breakpoint-md: 50rem;
+
+  --font-roboto: Roboto, Arial, sans-serif;
+  --font-poppins: "Poppins", sans-serif;
+
+  /* Public pages (landing, login, signup) */
+  --color-navy: #1a237e;
+  --color-coral: #ff7043;
+  --color-off-white: #f5f5f5;
+
+  /* Dashboard */
+  --color-ink: #0d0d0d;
+  --color-violet: #6a0dad;
+  --color-pink: #ff4da6;
+  --color-gold: #ffd700;
+}
+
+@layer base {
+  /* Preflight makes buttons look like plain text but leaves the arrow cursor. */
+  button:not(:disabled) {
+    cursor: pointer;
+  }
 }

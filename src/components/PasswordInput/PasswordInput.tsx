@@ -1,18 +1,23 @@
 import { useState, type InputHTMLAttributes } from "react";
-import "./PasswordInput.css";
+import { fieldInputClass } from "../FormField/fieldStyles";
+import { cn } from "../../lib/cn";
 
 type PasswordInputProps = Omit<InputHTMLAttributes<HTMLInputElement>, "type">;
 
 /** Password field with a show/hide eye toggle. */
-export function PasswordInput(props: PasswordInputProps) {
+export function PasswordInput({ className, ...props }: PasswordInputProps) {
   const [visible, setVisible] = useState(false);
 
   return (
-    <div className="password-wrapper">
-      <input {...props} type={visible ? "text" : "password"} />
+    <div className="relative w-full">
+      <input
+        {...props}
+        type={visible ? "text" : "password"}
+        className={cn(fieldInputClass, "pr-9", className)}
+      />
       <button
         type="button"
-        className="toggle-password"
+        className="absolute top-1/2 right-2 -translate-y-1/2 text-[1.1em] text-[#888]"
         aria-label={visible ? "Hide password" : "Show password"}
         onClick={() => setVisible((v) => !v)}
       >

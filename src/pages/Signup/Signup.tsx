@@ -1,11 +1,15 @@
 import { useState, type FormEvent } from "react";
 import { Link, useNavigate } from "react-router";
 import { AuthLayout } from "../../components/AuthLayout/AuthLayout";
+import { authSubmitClass } from "../../components/AuthLayout/authStyles";
+import { FormError } from "../../components/FormError/FormError";
+import { FormField } from "../../components/FormField/FormField";
+import { fieldInputClass } from "../../components/FormField/fieldStyles";
+import { cn } from "../../lib/cn";
 import { PasswordInput } from "../../components/PasswordInput/PasswordInput";
 import { SocialAuthButtons } from "../../components/SocialAuthButtons/SocialAuthButtons";
 import { AuthError, useAuth } from "../../features/auth";
 import { formField } from "../../lib/formField";
-import "./Signup.css";
 
 export default function Signup() {
   const { signUp } = useAuth();
@@ -31,31 +35,30 @@ export default function Signup() {
 
   return (
     <AuthLayout title="Join the fun now!!!">
-      <form onSubmit={handleSubmit} className="signup-form">
-        <div className="form-control">
-          <label htmlFor="name">Name</label>
+      <form onSubmit={handleSubmit}>
+        <FormField label="Name" htmlFor="name">
           <input
             type="text"
             placeholder="John Doe"
             name="name"
             id="name"
             autoComplete="name"
+            className={fieldInputClass}
             required
           />
-        </div>
-        <div className="form-control">
-          <label htmlFor="email">Email</label>
+        </FormField>
+        <FormField label="Email" htmlFor="email">
           <input
             type="email"
             placeholder="example@gmail.com"
             name="email"
             id="email"
             autoComplete="email"
+            className={fieldInputClass}
             required
           />
-        </div>
-        <div className="form-control">
-          <label htmlFor="password">Password</label>
+        </FormField>
+        <FormField label="Password" htmlFor="password">
           <PasswordInput
             placeholder="*********"
             name="password"
@@ -63,21 +66,19 @@ export default function Signup() {
             autoComplete="new-password"
             required
           />
-        </div>
+        </FormField>
 
-        <p className="tandc">
+        <p className="my-4 max-md:px-0.5 max-md:text-left max-md:text-[0.95rem]">
           By clicking the button below, you agree to the{" "}
-          <a href="#">terms and conditions</a>
+          <a href="#" className="text-off-white">
+            terms and conditions
+          </a>
         </p>
 
-        {error && (
-          <p className="auth-error" role="alert">
-            {error}
-          </p>
-        )}
+        <FormError className="mt-1 mb-3">{error}</FormError>
 
-        <div className="terms">
-          <label>
+        <div className="mb-2.5 flex min-h-9 items-center justify-center gap-2.5 max-md:flex-col max-md:items-stretch max-md:gap-2">
+          <label className="flex items-center gap-1">
             <input
               type="checkbox"
               checked={agreed}
@@ -85,12 +86,11 @@ export default function Signup() {
             />
             I agree
           </label>
-          {/* Hidden (not removed) until the terms are accepted, as on the original page. */}
+          {/* Invisible (still taking space) until the terms are accepted, as on the original page. */}
           <button
-            className="auth-submit"
+            className={cn(authSubmitClass, !agreed && "invisible")}
             type="submit"
             disabled={!agreed}
-            hidden={!agreed}
           >
             Sign Up
           </button>
@@ -99,7 +99,7 @@ export default function Signup() {
 
       <SocialAuthButtons />
 
-      <p>
+      <p className="my-4">
         <Link to="/login">Login</Link> if you already have an account
       </p>
     </AuthLayout>

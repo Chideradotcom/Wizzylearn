@@ -1,17 +1,22 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import "./NavMenu.css";
+import { cn } from "../../lib/cn";
 
 interface NavMenuProps {
   /** `<li>` items for the menu. */
   children: ReactNode;
+  className?: string;
+  /**
+   * Classes for the `<ul>`. It has `data-open` while the mobile menu is open,
+   * so style the open state with `data-open:` utilities.
+   */
+  listClassName?: string;
 }
 
 /**
- * A nav list that collapses behind a hamburger button on small screens.
- * Closes when a link is clicked or when the user clicks anywhere outside it.
- * Each page styles the open state via `.nav-menu-list.open`.
+ * A nav list that collapses behind a hamburger button below the md breakpoint.
+ * Closes when a link is clicked, on Escape, or on a click outside it.
  */
-export function NavMenu({ children }: NavMenuProps) {
+export function NavMenu({ children, className, listClassName }: NavMenuProps) {
   const [open, setOpen] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
 
@@ -30,10 +35,10 @@ export function NavMenu({ children }: NavMenuProps) {
   }, [open]);
 
   return (
-    <div className="nav-menu" ref={rootRef}>
+    <div className={className} ref={rootRef}>
       <button
         type="button"
-        className="hamburger"
+        className="hidden px-2 py-1 text-xl max-md:block"
         aria-label="Toggle navigation"
         aria-expanded={open}
         onClick={() => setOpen((o) => !o)}
@@ -42,7 +47,8 @@ export function NavMenu({ children }: NavMenuProps) {
       </button>
       <nav>
         <ul
-          className={open ? "nav-menu-list open" : "nav-menu-list"}
+          data-open={open || undefined}
+          className={cn("flex", listClassName)}
           onClick={(e) => {
             if ((e.target as HTMLElement).closest("a")) setOpen(false);
           }}

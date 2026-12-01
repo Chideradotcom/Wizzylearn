@@ -1,0 +1,9 @@
+/* "—— or ——" divider: a hairline on each side of the label. */
+.divider::before,
+.divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.4;
+}

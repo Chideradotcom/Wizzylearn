@@ -1,0 +1,15 @@
+/* Underline that grows in from the left on hover. */
+.navItem::after {
+  content: "";
+  position: absolute;
+  bottom: -3px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: currentColor;
+  transition: width 0.5s;
+}
+
+.navItem:hover::after {
+  width: 100%;
+}
