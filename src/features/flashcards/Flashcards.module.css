@@ -1,0 +1,22 @@
+/* Quick 3D turn each time the card is flipped or changed. */
+.flip {
+  animation: flip-in 0.35s ease-out;
+  transform-origin: center;
+}
+
+@keyframes flip-in {
+  from {
+    opacity: 0.4;
+    transform: perspective(600px) rotateY(-90deg);
+  }
+  to {
+    opacity: 1;
+    transform: perspective(600px) rotateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flip {
+    animation: none;
+  }
+}

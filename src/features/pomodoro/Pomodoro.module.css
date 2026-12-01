@@ -1,0 +1,16 @@
+/* Gentle glow on the clock while a session is running. */
+.ticking {
+  animation: glow 2s ease-in-out infinite;
+}
+
+@keyframes glow {
+  50% {
+    text-shadow: 0 0 18px rgb(255 215 0 / 0.55);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ticking {
+    animation: none;
+  }
+}

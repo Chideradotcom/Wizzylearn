@@ -1,6 +1,11 @@
 import { useState, type FormEvent } from "react";
 import { useFlashcards } from "./useFlashcards";
-import "./Flashcards.css";
+import { FeatureSection } from "../../components/FeatureSection/FeatureSection";
+import { Panel } from "../../components/Panel/Panel";
+import styles from "./Flashcards.module.css";
+
+const button =
+  "rounded bg-gold px-4 py-2 font-semibold text-ink transition-colors hover:enabled:bg-pink hover:enabled:text-off-white disabled:cursor-not-allowed disabled:opacity-60";
 
 export default function Flashcards() {
   const deck = useFlashcards();
@@ -33,11 +38,13 @@ export default function Flashcards() {
   }
 
   return (
-    <section className="feature-section flashcards-feature">
-      <div className="flashcard-container">
+    <FeatureSection>
+      <Panel className="max-w-[600px]">
         <button
           type="button"
-          className="flashcard"
+          // Re-keyed on flip so the flip animation replays.
+          key={`${deck.index}-${deck.flipped}`}
+          className={`${deck.current ? styles.flip : ""} bg-pink mb-2 flex min-h-20 w-full flex-col justify-center rounded-lg p-6 text-left text-[1.2rem] wrap-anywhere disabled:cursor-default`}
           onClick={deck.flip}
           disabled={!deck.current}
           aria-label={deck.flipped ? "Show question" : "Show answer"}
@@ -46,7 +53,7 @@ export default function Flashcards() {
             "No flashcards yet."
           ) : (
             <>
-              <span className="flashcard-side">
+              <span className="mb-1 text-xs tracking-widest uppercase opacity-80">
                 {deck.flipped ? "Answer" : "Question"}
               </span>
               {deck.flipped ? deck.current.answer : deck.current.question}
@@ -54,28 +61,34 @@ export default function Flashcards() {
           )}
         </button>
         {deck.cards.length > 0 && (
-          <p className="flashcard-count">
+          <p className="mb-2 text-sm opacity-85">
             Card {deck.index + 1} of {deck.cards.length}
           </p>
         )}
 
-        <div className="flashcard-controls">
-          <button type="button" onClick={deck.prev}>
+        <div className="flex flex-wrap gap-2 py-2">
+          <button type="button" className={button} onClick={deck.prev}>
             Prev
           </button>
-          <button type="button" onClick={deck.flip}>
+          <button type="button" className={button} onClick={deck.flip}>
             Flip
           </button>
-          <button type="button" onClick={deck.next}>
+          <button type="button" className={button} onClick={deck.next}>
             Next
           </button>
         </div>
-        <div className="flashcard-actions">
-          <button type="button" onClick={startEditing} disabled={!deck.current}>
+        <div className="flex flex-wrap gap-2 py-2">
+          <button
+            type="button"
+            className={button}
+            onClick={startEditing}
+            disabled={!deck.current}
+          >
             Edit
           </button>
           <button
             type="button"
+            className={button}
             onClick={() => {
               deck.removeCurrent();
               resetForm();
@@ -86,6 +99,7 @@ export default function Flashcards() {
           </button>
           <button
             type="button"
+            className={button}
             onClick={() => {
               deck.clear();
               resetForm();
@@ -95,13 +109,14 @@ export default function Flashcards() {
           </button>
         </div>
 
-        <form className="add-flashcard-form" onSubmit={handleSubmit}>
+        <form className="my-4 flex flex-wrap gap-2" onSubmit={handleSubmit}>
           <input
             type="text"
             value={question}
             onChange={(e) => setQuestion(e.target.value)}
             placeholder="Enter Question"
             aria-label="Question"
+            className="text-ink min-w-[140px] flex-1 rounded bg-white p-2 max-md:basis-full"
             required
           />
           <input
@@ -110,18 +125,23 @@ export default function Flashcards() {
             onChange={(e) => setAnswer(e.target.value)}
             placeholder="Enter Answer"
             aria-label="Answer"
+            className="text-ink min-w-[140px] flex-1 rounded bg-white p-2 max-md:basis-full"
             required
           />
-          <button type="submit">
+          <button type="submit" className={`${button} max-md:basis-full`}>
             {editing ? "Save Changes" : "Add Flashcard"}
           </button>
           {editing && (
-            <button type="button" onClick={resetForm}>
+            <button
+              type="button"
+              className={`${button} max-md:basis-full`}
+              onClick={resetForm}
+            >
               Cancel
             </button>
           )}
         </form>
-      </div>
-    </section>
+      </Panel>
+    </FeatureSection>
   );
 }

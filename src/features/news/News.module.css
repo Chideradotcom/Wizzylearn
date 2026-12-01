@@ -1,0 +1,17 @@
+/* Card glow + slight image zoom on hover. */
+.card {
+  box-shadow: 0 0 15px rgb(139 92 246 / 0.2);
+  transition: box-shadow 0.3s;
+}
+
+.card:hover {
+  box-shadow: 0 0 15px rgb(236 72 153 / 0.4);
+}
+
+.card img {
+  transition: transform 0.3s;
+}
+
+.card:hover img {
+  transform: scale(1.04);
+}

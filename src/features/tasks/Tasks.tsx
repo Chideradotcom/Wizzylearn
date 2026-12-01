@@ -1,6 +1,14 @@
 import { useState, type FormEvent } from "react";
+import { FeatureSection } from "../../components/FeatureSection/FeatureSection";
+import { Panel } from "../../components/Panel/Panel";
+import { cn } from "../../lib/cn";
 import { useTasks } from "./useTasks";
-import "./Tasks.css";
+import styles from "./Tasks.module.css";
+
+const smallButton =
+  "ml-2 flex items-center gap-1 rounded bg-gold px-2.5 py-1.5 text-[0.95rem] text-ink transition-colors hover:bg-ink hover:text-gold";
+const footerButton =
+  "rounded bg-ink px-3.5 py-2 font-semibold text-off-white transition-colors hover:bg-gold hover:text-ink";
 
 export default function Tasks() {
   const {
@@ -22,50 +30,68 @@ export default function Tasks() {
   }
 
   return (
-    <section className="feature-section tasks-feature">
-      <div className="tasks-panel">
+    <FeatureSection>
+      <Panel className="max-w-[600px] px-10 pb-4">
         {/* Space is reserved even when empty so the layout doesn't jump. */}
-        <p className={`msg ${alert ? alert.type : "hide-msg"}`} role="status">
+        <p
+          key={alert?.message}
+          role="status"
+          className={cn(
+            "mb-4 w-full rounded border-2 border-transparent p-1.5 text-center font-medium",
+            alert ? styles.flash : "invisible",
+            alert?.type === "success" &&
+              "border-[#0a6c0a] bg-[rgb(0_255_0/0.15)] text-white",
+            alert?.type === "danger" &&
+              "border-[#6c0a0a] bg-[rgb(255_0_0/0.15)] text-white",
+          )}
+        >
           {alert?.message ?? " "}
         </p>
-        <h1>Todo List</h1>
+        <h1 className="text-gold mb-6 text-center text-[2em] font-bold">
+          Todo List
+        </h1>
 
-        <form onSubmit={handleSubmit}>
-          <div className="form-control">
-            <input
-              type="text"
-              value={text}
-              onChange={(e) => setText(e.target.value)}
-              placeholder="Enter task here"
-              aria-label="Task"
-              required
-            />
-            <button type="submit" className="save-btn">
-              {editingId === null ? "Save" : "Edit"}
+        <form onSubmit={handleSubmit} className="mb-6 flex">
+          <input
+            type="text"
+            value={text}
+            onChange={(e) => setText(e.target.value)}
+            placeholder="Enter task here"
+            aria-label="Task"
+            className="bg-off-white text-ink min-w-0 flex-1 rounded-l-md px-3 py-2.5 text-base"
+            required
+          />
+          <button
+            type="submit"
+            className="bg-gold text-ink hover:bg-pink rounded-r-md px-[18px] py-2.5 font-semibold transition-colors"
+          >
+            {editingId === null ? "Save" : "Edit"}
+          </button>
+          {editingId !== null && (
+            <button
+              type="button"
+              className="bg-off-white text-ink hover:bg-pink ml-1.5 rounded-md px-[18px] py-2.5 font-semibold transition-colors"
+              onClick={() => {
+                cancelEditing();
+                setText("");
+              }}
+            >
+              Cancel
             </button>
-            {editingId !== null && (
-              <button
-                type="button"
-                className="cancel-btn"
-                onClick={() => {
-                  cancelEditing();
-                  setText("");
-                }}
-              >
-                Cancel
-              </button>
-            )}
-          </div>
+          )}
         </form>
 
         {!listHidden && (
-          <section className="list">
+          <ul>
             {tasks.map((task) => (
-              <div className="task" key={task.id}>
-                <p>{task.item}</p>
+              <li
+                key={task.id}
+                className="bg-pink mb-2.5 flex items-center rounded-md px-3 py-2"
+              >
+                <p className="flex-1 wrap-anywhere">{task.item}</p>
                 <button
                   type="button"
-                  className="edit-btn"
+                  className={smallButton}
                   onClick={() => {
                     startEditing(task.id);
                     setText(task.item);
@@ -75,7 +101,7 @@ export default function Tasks() {
                 </button>
                 <button
                   type="button"
-                  className="del-btn"
+                  className={smallButton}
                   onClick={() => {
                     // Deleting the task being edited also leaves edit mode.
                     if (editingId === task.id) setText("");
@@ -84,14 +110,15 @@ export default function Tasks() {
                 >
                   <i className="fa-solid fa-trash" /> Delete
                 </button>
-              </div>
+              </li>
             ))}
-          </section>
+          </ul>
         )}
 
-        <footer>
+        <footer className="mt-6 flex justify-center gap-4">
           <button
             type="button"
+            className={footerButton}
             onClick={() => {
               clear();
               setText("");
@@ -99,11 +126,15 @@ export default function Tasks() {
           >
             Clear
           </button>
-          <button type="button" onClick={() => setListHidden((h) => !h)}>
+          <button
+            type="button"
+            className={footerButton}
+            onClick={() => setListHidden((h) => !h)}
+          >
             {listHidden ? "Show" : "Hide"}
           </button>
         </footer>
-      </div>
-    </section>
+      </Panel>
+    </FeatureSection>
   );
 }
