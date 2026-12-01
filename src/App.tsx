@@ -1,6 +1,7 @@
 import { Navigate, Route, Routes } from "react-router";
 import { ProtectedRoute } from "./components/ProtectedRoute/ProtectedRoute";
 import { AuthProvider } from "./features/auth";
+import Flashcards from "./features/flashcards/Flashcards";
 import Tasks from "./features/tasks/Tasks";
 import Dashboard from "./pages/Dashboard/Dashboard";
 import DashboardHome from "./pages/Dashboard/DashboardHome";
@@ -25,6 +26,7 @@ export default function App() {
         >
           <Route index element={<DashboardHome />} />
           <Route path="tasks" element={<Tasks />} />
+          <Route path="flashcards" element={<Flashcards />} />
         </Route>
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
