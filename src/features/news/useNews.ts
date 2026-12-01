@@ -33,7 +33,7 @@ export function useNews(query: string) {
       articles: [],
       loading: false,
       error:
-        "News isn't set up yet: add VITE_NEWS_API_KEY to .env.local (see README).",
+        "News isn't set up yet: this site was built without VITE_NEWS_API_KEY. Set it (in .env.local, or your host's environment variables) and rebuild.",
     };
   }
 

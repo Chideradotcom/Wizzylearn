@@ -7,7 +7,7 @@ export function googleClientId(): string {
 }
 
 export const GOOGLE_NOT_CONFIGURED =
-  "Sign in with Google isn't set up yet. Add VITE_GOOGLE_CLIENT_ID to .env.local (see README).";
+  "Sign in with Google isn't set up yet: this site was built without VITE_GOOGLE_CLIENT_ID. Set it (in .env.local, or your host's environment variables) and rebuild.";
 
 interface GoogleUserInfo {
   name?: string;
