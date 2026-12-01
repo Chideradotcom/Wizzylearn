@@ -1,0 +1,45 @@
+import { useEffect, useState } from "react";
+import { useDebouncedValue } from "../../hooks/useDebouncedValue";
+import { fetchNews, isNewsConfigured, type Article } from "./newsApi";
+
+interface Result {
+  query: string;
+  articles: Article[];
+  error: string;
+}
+
+/** Loads headlines for `query` (debounced); stale requests are aborted. */
+export function useNews(query: string) {
+  const debounced = useDebouncedValue(query.trim(), 400);
+  const [result, setResult] = useState<Result | null>(null);
+
+  useEffect(() => {
+    if (!isNewsConfigured) return;
+    const controller = new AbortController();
+    fetchNews(debounced, controller.signal)
+      .then((articles) => setResult({ query: debounced, articles, error: "" }))
+      .catch((err: unknown) => {
+        if (controller.signal.aborted) return;
+        const message =
+          err instanceof Error ? err.message : "Failed to load news.";
+        setResult({ query: debounced, articles: [], error: message });
+      });
+    return () => controller.abort();
+  }, [debounced]);
+
+  if (!isNewsConfigured) {
+    return {
+      articles: [],
+      loading: false,
+      error:
+        "News isn't set up yet: add VITE_NEWS_API_KEY to .env.local (see README).",
+    };
+  }
+
+  const current = result?.query === debounced ? result : null;
+  return {
+    articles: current?.articles ?? [],
+    loading: current === null,
+    error: current?.error ?? "",
+  };
+}
