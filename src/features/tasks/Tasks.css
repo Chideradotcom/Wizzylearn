@@ -1,0 +1,154 @@
+.tasks-feature .tasks-panel {
+  width: 100%;
+  max-width: 600px;
+  margin: 2rem auto;
+  padding: 2rem 2.5rem 1rem;
+  border-radius: 12px;
+  background: var(--primary-color);
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.2);
+  color: var(--neutral-color);
+}
+
+.tasks-feature h1 {
+  margin-bottom: 1.5rem;
+  color: var(--accent-color);
+  font-weight: 700;
+  text-align: center;
+}
+
+.tasks-feature .form-control {
+  display: flex;
+  margin-bottom: 1.5rem;
+}
+
+.tasks-feature input[type="text"] {
+  flex: 1;
+  min-width: 0;
+  padding: 10px 12px;
+  border: none;
+  border-radius: 6px 0 0 6px;
+  background: var(--neutral-color);
+  color: var(--bg-color);
+  font-size: 1rem;
+}
+
+.tasks-feature .save-btn,
+.tasks-feature .cancel-btn {
+  padding: 10px 18px;
+  border: none;
+  background: var(--accent-color);
+  color: var(--bg-color);
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.tasks-feature .save-btn {
+  border-radius: 0 6px 6px 0;
+}
+
+.tasks-feature .cancel-btn {
+  margin-left: 6px;
+  border-radius: 6px;
+  background: var(--neutral-color);
+}
+
+.tasks-feature .save-btn:hover,
+.tasks-feature .cancel-btn:hover {
+  background: var(--secondary-color);
+}
+
+.tasks-feature .task {
+  display: flex;
+  align-items: center;
+  margin-bottom: 10px;
+  padding: 8px 12px;
+  border-radius: 6px;
+  background: var(--secondary-color);
+}
+
+.tasks-feature .task p {
+  flex: 1;
+  color: var(--neutral-color);
+  font-size: 1rem;
+  overflow-wrap: anywhere;
+}
+
+.tasks-feature .edit-btn,
+.tasks-feature .del-btn {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: 8px;
+  padding: 6px 10px;
+  border: none;
+  border-radius: 4px;
+  background: var(--accent-color);
+  color: var(--bg-color);
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.tasks-feature .edit-btn:hover,
+.tasks-feature .del-btn:hover {
+  background: var(--bg-color);
+  color: var(--accent-color);
+}
+
+.tasks-feature .msg {
+  width: 100%;
+  margin-bottom: 1rem;
+  padding: 6px;
+  border: 2px solid transparent;
+  border-radius: 4px;
+  font-weight: 500;
+  text-align: center;
+}
+
+.tasks-feature .msg.success {
+  border-color: #0a6c0a;
+  background-color: rgba(0, 255, 0, 0.15);
+  color: #fff;
+}
+
+.tasks-feature .msg.danger {
+  border-color: #6c0a0a;
+  background-color: rgba(255, 0, 0, 0.15);
+  color: #fff;
+}
+
+.tasks-feature .msg.hide-msg {
+  visibility: hidden;
+}
+
+.tasks-feature footer {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.tasks-feature footer button {
+  padding: 8px 14px;
+  border: none;
+  border-radius: 4px;
+  background: var(--bg-color);
+  color: var(--neutral-color);
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.tasks-feature footer button:hover {
+  background: var(--accent-color);
+  color: var(--bg-color);
+}
+
+@media (max-width: 800px) {
+  .tasks-feature .tasks-panel {
+    width: 95vw;
+    margin: 0 auto;
+    padding: 1rem;
+  }
+}
