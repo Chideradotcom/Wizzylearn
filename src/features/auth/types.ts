@@ -1,4 +1,4 @@
-export type SocialProvider = "google" | "facebook" | "github";
+export type SocialProvider = "google" | "github";
 
 export interface User {
   name: string;
@@ -17,6 +17,8 @@ export interface AuthContextValue {
   user: User | null;
   signUp: (input: SignUpInput) => void;
   logIn: (email: string, password: string) => void;
-  socialSignIn: (provider: SocialProvider) => Promise<void>;
+  /** Finish Google sign-in with the access token from useGoogleLogin. */
+  googleSignIn: (accessToken: string) => Promise<void>;
+  githubSignIn: () => Promise<void>;
   logOut: () => Promise<void>;
 }

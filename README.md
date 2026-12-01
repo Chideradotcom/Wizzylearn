@@ -37,9 +37,9 @@ src/
 │   ├── PasswordInput/     # password field with show/hide toggle
 │   ├── ProtectedRoute/    # redirects to /login when signed out
 │   ├── SiteHeader/        # header on the public pages
-│   └── SocialAuthButtons/ # Sign in with Google / Facebook / GitHub
+│   └── SocialAuthButtons/ # Sign in with Google / GitHub
 ├── features/              # each feature owns its markup, styles and logic
-│   ├── auth/              # session, email/password, Firebase social sign-in
+│   ├── auth/              # session, email/password, Google + GitHub sign-in
 │   ├── flashcards/        # Flashcards.tsx, Flashcards.module.css, useFlashcards.ts
 │   ├── news/              # News.tsx, News.module.css, useNews.ts, newsApi.ts
 │   ├── pomodoro/          # Pomodoro.tsx, Pomodoro.module.css, usePomodoro.ts, PomodoroProvider.tsx
@@ -80,15 +80,24 @@ All settings live in `.env.local` (git-ignored). See `.env.example`.
 Get a free key at [newsapi.org](https://newsapi.org) and set `VITE_NEWS_API_KEY`.
 The free plan only accepts requests from `localhost`, so the deployed site will need a small server-side proxy or a different news API.
 
-### Sign in with Google / Facebook / GitHub
+### Sign in with Google
 
-Social sign-in uses [Firebase Authentication](https://firebase.google.com/docs/auth/web/start). Until it is configured, the buttons show a "not set up yet" message, and email/password sign-in keeps working.
+Google sign-in uses [`@react-oauth/google`](https://github.com/MomenSherif/react-oauth). It needs one setting, `VITE_GOOGLE_CLIENT_ID`:
+
+1. In [Google Cloud Console](https://console.cloud.google.com/apis/credentials), go to **APIs & Services → Credentials → Create credentials → OAuth client ID**. Choose **Web application** as the type.
+2. Under **Authorized JavaScript origins**, add `http://localhost:5173` and your production URL.
+3. Put the client ID in `VITE_GOOGLE_CLIENT_ID`.
+
+If the variable isn't set, the button shows a "not set up yet" message.
+
+The sign-in is entirely client-side. The app uses the access token to read the user's name, email and photo, with no backend verification. That is fine for this localStorage-based app, but a real backend should verify the token itself.
+
+### Sign in with GitHub
+
+GitHub's OAuth flow needs a client secret, so it goes through [Firebase Authentication](https://firebase.google.com/docs/auth/web/github-auth), which holds the secret.
 
 1. Create a Firebase project and add a **Web app**. Copy `apiKey`, `authDomain`, `projectId` and `appId` into the `VITE_FIREBASE_*` variables.
-2. In **Authentication → Sign-in method**, enable:
-   - **Google**: no extra setup.
-   - **Facebook**: create an app at [developers.facebook.com](https://developers.facebook.com), paste its App ID and App secret into Firebase, then add the OAuth redirect URI that Firebase shows to the Facebook app.
-   - **GitHub**: create an OAuth App under GitHub **Settings → Developer settings**, set its callback URL to the one Firebase shows, and paste the Client ID and secret into Firebase.
+2. In GitHub, go to **Settings → Developer settings → OAuth Apps** and create an OAuth app. Set its callback URL to the one Firebase shows under **Authentication → Sign-in method → GitHub**, then paste the app's client ID and secret into Firebase.
 3. In **Authentication → Settings → Authorized domains**, make sure `localhost` and your production domain are listed.
 
 ### Email/password accounts

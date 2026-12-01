@@ -1,8 +1,10 @@
 export { AuthProvider } from "./AuthProvider";
 export { useAuth } from "./useAuth";
+export { AuthError } from "./session";
+export { GOOGLE_NOT_CONFIGURED, googleClientId } from "./googleAuth";
 export {
-  AuthError,
-  isSocialSignInConfigured,
-  preloadSocialSignIn,
-} from "./authService";
+  GITHUB_NOT_CONFIGURED,
+  isGithubConfigured,
+  preloadGithubSignIn,
+} from "./githubAuth";
 export type { SocialProvider, User } from "./types";
