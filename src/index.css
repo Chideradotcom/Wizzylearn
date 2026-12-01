@@ -1,1 +1,12 @@
-@import "tailwindcss";
+/*
+ * Tailwind without Preflight: the ported per-feature stylesheets were written
+ * against browser default styles, so we keep those and only pull in Tailwind's
+ * theme + utilities (available for new work).
+ */
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+
+body {
+  margin: 0;
+}

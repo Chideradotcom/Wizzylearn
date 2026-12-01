@@ -1,0 +1,130 @@
+.auth-page {
+  --bg-color: #1a237e;
+  --off-white: #f5f5f5;
+  --accent-color: #ff7043;
+
+  box-sizing: border-box;
+  min-height: 100vh;
+  padding: calc(5rem + 8px) 8px 40px;
+  font-family: Roboto, Arial, sans-serif;
+}
+
+.auth-page a {
+  color: var(--accent-color);
+}
+
+.auth-card {
+  display: grid;
+  align-items: center;
+  justify-content: center;
+  width: 500px;
+  margin: auto;
+  padding: 40px;
+  border-radius: 10px;
+  background-color: var(--bg-color);
+  color: var(--off-white);
+}
+
+.auth-card .topic {
+  display: grid;
+  justify-content: center;
+}
+
+.auth-card .topic h3 {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  max-width: 200px;
+  margin-top: -10px;
+  margin-bottom: 29px;
+  padding: 10px;
+  border-radius: 10px;
+  background-color: var(--accent-color);
+  text-align: center;
+}
+
+.auth-card .form-control {
+  display: flex;
+  justify-content: space-around;
+  margin-bottom: 10px;
+}
+
+.auth-card .form-control label {
+  margin-right: 10px;
+}
+
+.auth-card .form-control > input {
+  width: 100%;
+  max-width: 300px;
+  margin-left: auto;
+  padding: 6px;
+  border: none;
+  border-radius: 5px;
+  outline: none;
+}
+
+.auth-card .auth-submit {
+  width: 120px;
+  padding: 8px 15px;
+  border: none;
+  border-radius: 5px;
+  background-color: var(--accent-color);
+  color: var(--off-white);
+  cursor: pointer;
+  transition: 0.5s;
+}
+
+.auth-card .auth-submit:hover {
+  width: 130px;
+}
+
+.auth-card .auth-error {
+  margin: 4px 0 12px;
+  padding: 8px 10px;
+  border: 1px solid #ffab91;
+  border-radius: 5px;
+  background: rgba(255, 112, 67, 0.15);
+  text-align: center;
+}
+
+@media (max-width: 800px) {
+  .auth-card {
+    box-sizing: border-box;
+    width: 98vw;
+    max-width: 99vw;
+    margin: 0 auto;
+    padding: 18px 4vw;
+    border-radius: 0;
+  }
+
+  .auth-card .topic h3 {
+    max-width: 100vw;
+    padding: 8px;
+    font-size: 1.1rem;
+  }
+
+  .auth-card .form-control {
+    flex-direction: column;
+    align-items: flex-start;
+    margin-bottom: 18px;
+  }
+
+  .auth-card .form-control label {
+    margin-right: 0;
+    margin-bottom: 6px;
+    font-size: 1rem;
+  }
+
+  .auth-card .form-control > input {
+    box-sizing: border-box;
+    max-width: 100%;
+    margin-left: 0;
+    font-size: 1rem;
+  }
+
+  .auth-card .auth-submit,
+  .auth-card .auth-submit:hover {
+    width: 100%;
+    font-size: 1rem;
+  }
+}

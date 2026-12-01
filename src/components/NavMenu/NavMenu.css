@@ -1,0 +1,22 @@
+.nav-menu .hamburger {
+  display: none;
+  padding: 4px 8px;
+  background: none;
+  border: none;
+  color: inherit;
+  font-size: 1.3rem;
+  cursor: pointer;
+}
+
+.nav-menu .nav-menu-list {
+  display: flex;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (max-width: 800px) {
+  .nav-menu .hamburger {
+    display: block;
+  }
+}
