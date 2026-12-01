@@ -13,12 +13,14 @@
   font-family: "Poppins", sans-serif;
 }
 
-/* The original dashboard reset every element; :where() keeps it at zero
-   specificity so each feature's own rules always win. */
-:where(.dashboard, .dashboard *) {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
+/* The original dashboard reset every element. It sits in the base layer
+   (below Tailwind utilities and all component CSS) so anything else wins. */
+@layer base {
+  :where(.dashboard, .dashboard *) {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
 }
 
 .dashboard :where(button, input) {
@@ -63,6 +65,10 @@
 
 .dashboard-header .profile {
   position: relative;
+  /* Extends the hover area down to the tooltip so it stays open while the
+     pointer moves from the avatar to "Logout". */
+  margin-bottom: -10px;
+  padding-bottom: 10px;
   outline: none;
 }
 
@@ -135,8 +141,9 @@
   color: var(--secondary-color);
 }
 
-/* Shared frame for every feature view rendered in <main>. */
-.dashboard .feature-section {
+/* Shared frame for every feature view rendered in <main>. :where() keeps it
+   overridable by each feature's own stylesheet regardless of import order. */
+.dashboard :where(.feature-section) {
   padding: 0 10px;
 }
 
@@ -171,7 +178,7 @@
     font-size: 1.3rem;
   }
 
-  .dashboard .feature-section {
+  .dashboard :where(.feature-section) {
     display: flex;
     flex-direction: column;
     justify-content: center;

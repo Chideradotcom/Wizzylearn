@@ -29,8 +29,8 @@ export default function News() {
 
       <div className="news-content-wrapper">
         {!loading &&
-          articles.map((article) => (
-            <article className="news-card" key={article.url}>
+          articles.map((article, i) => (
+            <article className="news-card" key={`${article.url}-${i}`}>
               <div className="news-card-image-wrapper">
                 <img
                   src={article.urlToImage ?? DEFAULT_IMAGE}

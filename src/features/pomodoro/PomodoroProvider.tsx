@@ -17,10 +17,7 @@ export function PomodoroProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     if (!running) return;
     const id = setInterval(() => {
-      const left = Math.max(
-        0,
-        Math.round((endsAt.current - Date.now()) / 1000),
-      );
+      const left = Math.max(0, Math.ceil((endsAt.current - Date.now()) / 1000));
       setTimeLeft(left);
       if (left === 0) {
         setRunning(false);
