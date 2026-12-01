@@ -25,29 +25,39 @@ vp dev              # http://localhost:5173
 ```
 src/
 ├── main.tsx, App.tsx      # entry point and routes
-├── index.css              # global CSS (Tailwind theme + utilities, no Preflight)
+├── index.css              # Tailwind import + design tokens (@theme)
 ├── assets/                # images
-├── components/            # shared components, one folder each (Component.tsx + Component.css)
+├── components/            # shared components, one folder each
 │   ├── AuthLayout/        # frame for login + signup
+│   ├── FeatureSection/    # outer frame for a dashboard feature
+│   ├── FormError/         # inline error message
+│   ├── FormField/         # label + input row
 │   ├── NavMenu/           # nav list with mobile hamburger
+│   ├── Panel/             # purple card the features sit in
 │   ├── PasswordInput/     # password field with show/hide toggle
 │   ├── ProtectedRoute/    # redirects to /login when signed out
 │   ├── SiteHeader/        # header on the public pages
 │   └── SocialAuthButtons/ # Sign in with Google / Facebook / GitHub
-├── features/              # each feature owns its markup, CSS and logic
+├── features/              # each feature owns its markup, styles and logic
 │   ├── auth/              # session, email/password, Firebase social sign-in
-│   ├── flashcards/        # Flashcards.tsx, Flashcards.css, useFlashcards.ts
-│   ├── news/              # News.tsx, News.css, useNews.ts, newsApi.ts
-│   ├── pomodoro/          # Pomodoro.tsx, Pomodoro.css, usePomodoro.ts, PomodoroProvider.tsx
-│   └── tasks/             # Tasks.tsx, Tasks.css, useTasks.ts
+│   ├── flashcards/        # Flashcards.tsx, Flashcards.module.css, useFlashcards.ts
+│   ├── news/              # News.tsx, News.module.css, useNews.ts, newsApi.ts
+│   ├── pomodoro/          # Pomodoro.tsx, Pomodoro.module.css, usePomodoro.ts, PomodoroProvider.tsx
+│   └── tasks/             # Tasks.tsx, Tasks.module.css, useTasks.ts
 ├── pages/                 # route-level screens
 │   ├── Landing/  Login/  Signup/
 │   └── Dashboard/         # signed-in layout + home; features render inside it
 ├── hooks/                 # shared hooks (useLocalStorage, useDebouncedValue)
-└── lib/                   # small helpers
+└── lib/                   # small helpers (cn, formField)
 ```
 
-Each stylesheet is scoped under its component's root class (e.g. `.tasks-feature`, `.auth-page`), so styles don't leak between pages.
+### Styling
+
+- **Tailwind CSS v4** utilities in the JSX handle layout, spacing, colour and typography.
+- The design tokens live in `@theme` in `src/index.css`. Examples: `bg-navy` and `text-coral` for the public pages, and `bg-ink`, `bg-violet`, `bg-pink` and `text-gold` for the dashboard.
+- `max-md:` is the mobile layout, below 800px.
+- **CSS Modules** (`Component.module.css`, next to the component) hold what utilities express poorly: animated underlines, keyframe animations, layered backgrounds and hover glows. Import them as `import styles from "./X.module.css"` and use `className={styles.x}`.
+- Join conditional classes with `cn()` from `src/lib/cn.ts`.
 
 ### Routes
 
