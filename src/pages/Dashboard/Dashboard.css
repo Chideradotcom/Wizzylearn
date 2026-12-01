@@ -1,0 +1,185 @@
+.dashboard {
+  --bg-color: #0d0d0d;
+  --primary-color: #6a0dad;
+  --secondary-color: #ff4da6;
+  --neutral-color: #f5f5f5;
+  --accent-color: #ffd700;
+
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background-color: var(--bg-color);
+  color: var(--neutral-color);
+  font-family: "Poppins", sans-serif;
+}
+
+/* The original dashboard reset every element; :where() keeps it at zero
+   specificity so each feature's own rules always win. */
+:where(.dashboard, .dashboard *) {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+.dashboard :where(button, input) {
+  font-family: inherit;
+}
+
+.dashboard-header {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px;
+  background: var(--bg-color);
+}
+
+.dashboard-header .nav-menu-list {
+  gap: 20px;
+}
+
+.dashboard-header .nav-menu-list a {
+  position: relative;
+  color: var(--neutral-color);
+  text-decoration: none;
+}
+
+.dashboard-header .nav-menu-list a::after {
+  content: "";
+  position: absolute;
+  bottom: -3px;
+  left: 0;
+  width: 0;
+  height: 3px;
+  background: var(--secondary-color);
+  transition: 0.5s;
+}
+
+.dashboard-header .nav-menu-list a:hover::after,
+.dashboard-header .nav-menu-list a.active::after {
+  width: 100%;
+}
+
+.dashboard-header .profile {
+  position: relative;
+  outline: none;
+}
+
+.dashboard-header .profile img {
+  display: block;
+  width: 40px;
+  height: 40px;
+  border-radius: 20px;
+  object-fit: cover;
+  cursor: pointer;
+}
+
+.dashboard-header .tooltip {
+  position: absolute;
+  top: 50px;
+  right: 10px;
+  z-index: 10;
+  padding: 10px;
+  background: gray;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s;
+}
+
+.dashboard-header .profile:hover .tooltip,
+.dashboard-header .profile:focus-within .tooltip {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.dashboard-header .tooltip button {
+  border: none;
+  background: none;
+  color: var(--neutral-color);
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.dashboard-header .tooltip button:hover {
+  text-decoration: underline;
+}
+
+.dashboard-main {
+  flex: 1;
+}
+
+.dashboard-footer {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  margin-top: auto;
+  padding: 20px;
+}
+
+.dashboard-footer .motivational-quotes {
+  max-width: 600px;
+}
+
+.dashboard-footer .copyright {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.dashboard-footer .copyright a {
+  margin-bottom: 10px;
+  color: var(--secondary-color);
+}
+
+/* Shared frame for every feature view rendered in <main>. */
+.dashboard .feature-section {
+  padding: 0 10px;
+}
+
+@media (max-width: 800px) {
+  .dashboard-header .nav-menu-list {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    z-index: 1000;
+    flex-direction: column;
+    width: 100%;
+    max-width: 180px;
+    padding: 20px;
+    background: #000;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s;
+  }
+
+  .dashboard-header .nav-menu-list.open {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  /* Hamburger sits on the left; the profile stays right. */
+  .dashboard-header .nav-menu {
+    order: -1;
+  }
+
+  .dashboard-header .header-name {
+    margin-right: auto;
+    font-size: 1.3rem;
+  }
+
+  .dashboard .feature-section {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 70vh;
+    padding: 10px 0;
+  }
+
+  .dashboard-footer {
+    flex-direction: column;
+  }
+}
