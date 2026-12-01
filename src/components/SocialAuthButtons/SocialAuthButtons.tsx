@@ -27,6 +27,9 @@ export function SocialAuthButtons({
 
   useEffect(preloadGithubSignIn, []);
 
+  // "Connecting…" starts once a popup has returned (or, for GitHub, when the
+  // Firebase popup opens). A popup that never calls back can't leave the
+  // buttons stuck disabled.
   async function run(provider: SocialProvider, signIn: () => Promise<void>) {
     setError("");
     setPending(provider);
@@ -54,15 +57,8 @@ export function SocialAuthButtons({
       <GoogleSignInButton
         pending={pending === "google"}
         disabled={pending !== null}
-        onStart={() => {
-          setError("");
-          setPending("google");
-        }}
         onToken={(token) => void run("google", () => googleSignIn(token))}
-        onError={(message) => {
-          setPending(null);
-          setError(message);
-        }}
+        onError={setError}
       />
       <SocialButton
         label="Sign in with GitHub"

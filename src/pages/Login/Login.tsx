@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from "react";
-import { Link, useLocation, useNavigate } from "react-router";
+import { Link, Navigate, useLocation, useNavigate } from "react-router";
 import { AuthLayout } from "../../components/AuthLayout/AuthLayout";
 import { authSubmitClass } from "../../components/AuthLayout/authStyles";
 import { FormError } from "../../components/FormError/FormError";
@@ -11,7 +11,7 @@ import { AuthError, useAuth } from "../../features/auth";
 import { formField } from "../../lib/formField";
 
 export default function Login() {
-  const { logIn } = useAuth();
+  const { user, logIn } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
   const [error, setError] = useState("");
@@ -19,6 +19,9 @@ export default function Login() {
   // Send the user back to the dashboard page they were trying to open, if any.
   const from = (location.state as { from?: { pathname: string } } | null)?.from
     ?.pathname;
+
+  // Already signed in (or just signed in): go on to the app.
+  if (user) return <Navigate to={from ?? "/dashboard"} replace />;
 
   function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();

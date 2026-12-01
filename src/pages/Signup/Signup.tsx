@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from "react";
-import { Link, useNavigate } from "react-router";
+import { Link, Navigate, useNavigate } from "react-router";
 import { AuthLayout } from "../../components/AuthLayout/AuthLayout";
 import { authSubmitClass } from "../../components/AuthLayout/authStyles";
 import { FormError } from "../../components/FormError/FormError";
@@ -12,10 +12,12 @@ import { AuthError, useAuth } from "../../features/auth";
 import { formField } from "../../lib/formField";
 
 export default function Signup() {
-  const { signUp } = useAuth();
+  const { user, signUp } = useAuth();
   const navigate = useNavigate();
   const [agreed, setAgreed] = useState(false);
   const [error, setError] = useState("");
+
+  if (user) return <Navigate to="/dashboard" replace />;
 
   function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();

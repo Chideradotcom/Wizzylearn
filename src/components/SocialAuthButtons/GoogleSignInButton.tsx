@@ -1,4 +1,9 @@
-import { useGoogleLogin, useGoogleOAuth } from "@react-oauth/google";
+import {
+  GoogleOAuthProvider,
+  useGoogleLogin,
+  useGoogleOAuth,
+} from "@react-oauth/google";
+import { useState } from "react";
 import { GOOGLE_NOT_CONFIGURED, googleClientId } from "../../features/auth";
 import { SocialButton } from "./SocialButton";
 
@@ -7,7 +12,6 @@ interface GoogleSignInButtonProps {
   disabled: boolean;
   /** Called with the OAuth access token once the user approves. */
   onToken: (accessToken: string) => void;
-  onStart: () => void;
   onError: (message: string) => void;
 }
 
@@ -17,11 +21,19 @@ const look = {
   className: "border-[#dadce0] bg-white text-[#3c4043]",
 };
 
-/** "Sign in with Google" via @react-oauth/google (Google Identity Services). */
+export const GOOGLE_SCRIPT_FAILED =
+  "Couldn't load Google sign-in. Check your connection, or allow accounts.google.com if a blocker is on.";
+
+/**
+ * "Sign in with Google" via @react-oauth/google (Google Identity Services).
+ * The provider lives here, not at the app root, so Google's script is only
+ * downloaded on pages that show this button.
+ */
 export function GoogleSignInButton(props: GoogleSignInButtonProps) {
-  // useGoogleLogin needs <GoogleOAuthProvider>, which AuthProvider only
-  // renders when a client ID is configured.
-  if (!googleClientId()) {
+  const [scriptFailed, setScriptFailed] = useState(false);
+  const clientId = googleClientId();
+
+  if (!clientId) {
     return (
       <SocialButton
         {...look}
@@ -31,18 +43,29 @@ export function GoogleSignInButton(props: GoogleSignInButtonProps) {
       />
     );
   }
-  return <ConfiguredGoogleButton {...props} />;
+  return (
+    <GoogleOAuthProvider
+      clientId={clientId}
+      onScriptLoadError={() => setScriptFailed(true)}
+    >
+      <ConfiguredGoogleButton {...props} scriptFailed={scriptFailed} />
+    </GoogleOAuthProvider>
+  );
 }
 
 function ConfiguredGoogleButton({
   pending,
   disabled,
   onToken,
-  onStart,
   onError,
-}: GoogleSignInButtonProps) {
+  scriptFailed,
+}: GoogleSignInButtonProps & { scriptFailed: boolean }) {
   const { scriptLoadedSuccessfully } = useGoogleOAuth();
   const login = useGoogleLogin({
+    // Always show the account chooser: googleLogout() can't sign the user
+    // out of Google, so without this a shared computer would silently sign
+    // the previous account back in.
+    prompt: "select_account",
     onSuccess: (res) => onToken(res.access_token),
     onError: (err) =>
       onError(
@@ -62,11 +85,10 @@ function ConfiguredGoogleButton({
     <SocialButton
       {...look}
       pending={pending}
-      disabled={disabled || !scriptLoadedSuccessfully}
-      onClick={() => {
-        onStart();
-        login();
-      }}
+      // Only wait while the script is still loading; if it failed, stay
+      // clickable so the user gets an explanation instead of a dead button.
+      disabled={disabled || (!scriptLoadedSuccessfully && !scriptFailed)}
+      onClick={() => (scriptFailed ? onError(GOOGLE_SCRIPT_FAILED) : login())}
     />
   );
 }
