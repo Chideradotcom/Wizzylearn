@@ -75,8 +75,10 @@ const PROVIDER_LABELS: Record<SocialProvider, string> = {
   github: "GitHub",
 };
 
-// Firebase is loaded on demand so it only costs bandwidth when someone uses it.
-async function getFirebaseAuth() {
+// Firebase is loaded on demand so it only costs bandwidth on the auth pages.
+let firebasePromise: ReturnType<typeof loadFirebase> | null = null;
+
+async function loadFirebase() {
   const [{ initializeApp, getApps }, authModule] = await Promise.all([
     import("firebase/app"),
     import("firebase/auth"),
@@ -84,6 +86,37 @@ async function getFirebaseAuth() {
   const app = getApps()[0] ?? initializeApp(firebaseConfig);
   return { auth: authModule.getAuth(app), authModule };
 }
+
+function getFirebaseAuth() {
+  firebasePromise ??= loadFirebase().catch((error: unknown) => {
+    firebasePromise = null; // allow a retry, e.g. after being offline
+    throw error;
+  });
+  return firebasePromise;
+}
+
+/**
+ * Start downloading Firebase before the user clicks. Browsers only allow a
+ * popup straight after a click, so signInWithPopup must not wait on the network.
+ */
+export function preloadSocialSignIn() {
+  if (isSocialSignInConfigured) getFirebaseAuth().catch(() => {});
+}
+
+const FIREBASE_ERRORS: Record<string, (label: string) => string> = {
+  "auth/popup-closed-by-user": (l) => `${l} sign-in was cancelled.`,
+  "auth/cancelled-popup-request": (l) => `${l} sign-in was cancelled.`,
+  "auth/popup-blocked": () =>
+    "Your browser blocked the sign-in popup. Allow popups and try again.",
+  "auth/account-exists-with-different-credential": () =>
+    "An account already exists with this email using a different sign-in method.",
+  "auth/operation-not-allowed": (l) =>
+    `${l} sign-in isn't enabled in the Firebase console.`,
+  "auth/unauthorized-domain": () =>
+    "This domain isn't authorised for sign-in. Add it in Firebase > Authentication > Settings.",
+  "auth/network-request-failed": () =>
+    "Network error. Check your connection and try again.",
+};
 
 export async function socialSignIn(provider: SocialProvider): Promise<User> {
   const label = PROVIDER_LABELS[provider];
@@ -116,28 +149,25 @@ export async function socialSignIn(provider: SocialProvider): Promise<User> {
     return user;
   } catch (error) {
     const code = (error as { code?: string }).code ?? "";
-    if (
-      code === "auth/popup-closed-by-user" ||
-      code === "auth/cancelled-popup-request"
-    ) {
-      throw new AuthError(`${label} sign-in was cancelled.`, { cause: error });
-    }
-    if (code === "auth/account-exists-with-different-credential") {
-      throw new AuthError(
-        "An account already exists with this email using a different sign-in method.",
-        { cause: error },
-      );
-    }
-    throw new AuthError(`Couldn't sign in with ${label}. Please try again.`, {
-      cause: error,
-    });
+    const friendly = FIREBASE_ERRORS[code];
+    if (!friendly) console.error(`${label} sign-in failed`, error);
+    throw new AuthError(
+      friendly?.(label) ?? `Couldn't sign in with ${label}. Please try again.`,
+      { cause: error },
+    );
   }
 }
 
 export async function logOut(user: User | null) {
   saveSession(null);
   if (user && user.provider !== "password" && isSocialSignInConfigured) {
-    const { auth, authModule } = await getFirebaseAuth();
-    await authModule.signOut(auth);
+    try {
+      const { auth, authModule } = await getFirebaseAuth();
+      await authModule.signOut(auth);
+    } catch (error) {
+      // The local session is already cleared; a failed Firebase sign-out
+      // (e.g. offline) shouldn't block logging out.
+      console.warn("Firebase sign-out failed", error);
+    }
   }
 }

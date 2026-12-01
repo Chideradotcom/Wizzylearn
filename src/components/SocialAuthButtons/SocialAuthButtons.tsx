@@ -1,6 +1,11 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useNavigate } from "react-router";
-import { AuthError, useAuth, type SocialProvider } from "../../features/auth";
+import {
+  AuthError,
+  preloadSocialSignIn,
+  useAuth,
+  type SocialProvider,
+} from "../../features/auth";
 import "./SocialAuthButtons.css";
 
 const PROVIDERS: { id: SocialProvider; label: string; icon: string }[] = [
@@ -13,19 +18,28 @@ const PROVIDERS: { id: SocialProvider; label: string; icon: string }[] = [
   { id: "github", label: "Sign in with GitHub", icon: "fa-brands fa-github" },
 ];
 
+interface SocialAuthButtonsProps {
+  /** Where to go after signing in. */
+  redirectTo?: string;
+}
+
 /** "Sign in with Google / Facebook / GitHub" buttons (Firebase Auth popups). */
-export function SocialAuthButtons() {
+export function SocialAuthButtons({
+  redirectTo = "/dashboard",
+}: SocialAuthButtonsProps) {
   const { socialSignIn } = useAuth();
   const navigate = useNavigate();
   const [pending, setPending] = useState<SocialProvider | null>(null);
   const [error, setError] = useState("");
+
+  useEffect(preloadSocialSignIn, []);
 
   async function handleClick(provider: SocialProvider) {
     setError("");
     setPending(provider);
     try {
       await socialSignIn(provider);
-      void navigate("/dashboard");
+      void navigate(redirectTo, { replace: true });
     } catch (err) {
       setError(
         err instanceof AuthError

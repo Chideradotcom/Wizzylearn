@@ -67,7 +67,7 @@ export default function Login() {
         </div>
       </form>
 
-      <SocialAuthButtons />
+      <SocialAuthButtons redirectTo={from} />
 
       <p>
         Don't have an account? <Link to="/signup">Signup</Link>

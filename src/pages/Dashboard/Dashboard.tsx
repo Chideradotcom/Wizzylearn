@@ -20,7 +20,7 @@ export default function Dashboard() {
 
   async function handleLogout() {
     await logOut();
-    void navigate("/login");
+    void navigate("/login", { replace: true });
   }
 
   return (
