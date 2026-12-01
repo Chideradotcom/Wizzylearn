@@ -18,7 +18,7 @@ export function isGithubConfigured(): boolean {
 }
 
 export const GITHUB_NOT_CONFIGURED =
-  "Sign in with GitHub isn't set up yet. Add the Firebase keys to .env.local (see README).";
+  "Sign in with GitHub isn't set up yet: this site was built without the VITE_FIREBASE_* keys. Set them (in .env.local, or your host's environment variables) and rebuild.";
 
 // Firebase is loaded on demand so it only costs bandwidth on the auth pages.
 let firebasePromise: ReturnType<typeof loadFirebase> | null = null;
