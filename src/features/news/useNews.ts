@@ -12,9 +12,10 @@ interface Result {
 export function useNews(query: string) {
   const debounced = useDebouncedValue(query.trim(), 400);
   const [result, setResult] = useState<Result | null>(null);
+  const configured = isNewsConfigured();
 
   useEffect(() => {
-    if (!isNewsConfigured) return;
+    if (!configured) return;
     const controller = new AbortController();
     fetchNews(debounced, controller.signal)
       .then((articles) => setResult({ query: debounced, articles, error: "" }))
@@ -25,9 +26,9 @@ export function useNews(query: string) {
         setResult({ query: debounced, articles: [], error: message });
       });
     return () => controller.abort();
-  }, [debounced]);
+  }, [debounced, configured]);
 
-  if (!isNewsConfigured) {
+  if (!configured) {
     return {
       articles: [],
       loading: false,

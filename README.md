@@ -17,6 +17,8 @@ vp dev              # http://localhost:5173
 | `vp dev`         | Start the dev server                 |
 | `vp check`       | Format check, lint and type check    |
 | `vp check --fix` | Same, applying formatting/lint fixes |
+| `vp test`        | Run the test suite once              |
+| `vp test watch`  | Re-run tests as files change         |
 | `vp build`       | Production build into `dist/`        |
 | `vp preview`     | Serve the production build           |
 
@@ -70,6 +72,23 @@ src/
 | `/dashboard/flashcards` | Flashcards                      |
 | `/dashboard/pomodoro`   | Focus timer                     |
 | `/dashboard/news`       | News                            |
+
+## Testing
+
+The tests use [Vitest](https://vitest.dev) (bundled with Vite+, imported from `vite-plus/test`) and [Testing Library](https://testing-library.com).
+They run in jsdom, and the config is the `test` block in `vite.config.ts`.
+
+```bash
+vp test             # run once
+vp test watch       # watch mode
+vp test src/features/tasks   # one folder
+```
+
+- **Where tests live:** each test sits next to the code it covers, as `X.test.tsx`.
+  - Feature tests (`src/features/*/*.test.tsx`) and page tests (`src/pages/*/*.test.tsx`) render the whole app at a URL with `renderApp()` from `src/test/renderApp.tsx`. They exercise real routing, auth and localStorage the way a user would.
+  - Shared components and hooks have their own small unit tests.
+- **Mocks:** Google (`@react-oauth/google`), GitHub (Firebase) and `fetch` (NewsAPI and Google's userinfo endpoint) are all mocked, so the tests never touch the network.
+- **Integrations start unconfigured:** `src/test/setup.ts` blanks every `VITE_*` integration variable, whatever `.env.local` contains. A test turns one on with `vi.stubEnv`.
 
 ## Configuration
 

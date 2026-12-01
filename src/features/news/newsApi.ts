@@ -7,9 +7,13 @@ export interface Article {
 }
 
 const BASE_URL = "https://newsapi.org/v2";
-const API_KEY = import.meta.env.VITE_NEWS_API_KEY;
+function apiKey(): string {
+  return import.meta.env.VITE_NEWS_API_KEY ?? "";
+}
 
-export const isNewsConfigured = Boolean(API_KEY);
+export function isNewsConfigured(): boolean {
+  return Boolean(apiKey());
+}
 
 interface NewsApiResponse {
   status: "ok" | "error";
@@ -22,7 +26,7 @@ export async function fetchNews(
   query: string,
   signal: AbortSignal,
 ): Promise<Article[]> {
-  const params = new URLSearchParams({ apiKey: API_KEY ?? "" });
+  const params = new URLSearchParams({ apiKey: apiKey() });
   let endpoint = "top-headlines";
   if (query) {
     endpoint = "everything";

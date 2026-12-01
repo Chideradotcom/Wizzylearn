@@ -146,5 +146,10 @@ export default defineConfig({
     sortTailwindcss: {},
     ignorePatterns: [],
   },
+  test: {
+    environment: "jsdom",
+    setupFiles: ["./src/test/setup.ts"],
+    include: ["src/**/*.test.{ts,tsx}"],
+  },
   plugins: lazyPlugins(() => [react(), tailwindcss()]),
 });
